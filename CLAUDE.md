@@ -1,8 +1,10 @@
 # Regras do projeto (todas as slots)
 
 Os jogos são para submeter à Stake. Têm de parecer feitos por um estúdio, com arte
-pintada. Os revisores da Stake e os jogadores não podem olhar para o jogo e
-pensar "isto foi feito por IA" ou "isto é código".
+pintada. A Stake aceita arte feita com IA; o que não pode haver são os traços
+típicos dos modelos de imagem (o "look" ChatGPT, Midjourney, Leonardo...). Os
+revisores da Stake e os jogadores não podem olhar para o jogo e pensar "isto foi
+feito por IA" ou "isto é código".
 
 ## Proibido no jogo
 
@@ -29,6 +31,6 @@ pensar "isto foi feito por IA" ou "isto é código".
 - **Antes de aceitar uma arte**, verificar: mãos e dedos, olhos, simetria estranha,
   texto deformado, bordas derretidas, detalhe "papa" no fundo, brilho plástico.
   Se tiver algum destes sinais, refaz-se.
-- **Os assets principais** (logótipo, personagens dos símbolos altos, ecrãs de
-  bónus) devem ter um retoque final por um ilustrador humano antes de ir para a
-  Stake.
+- **Retoque humano é opcional.** Se um asset principal (logótipo, símbolos altos,
+  ecrãs de bónus) continuar com cara de IA depois do acabamento e de várias
+  tentativas, vale a pena um retoque por um ilustrador.
