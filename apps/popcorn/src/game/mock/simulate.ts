@@ -26,6 +26,7 @@ const PAY_UNIT = BET / 20;
 export type MockMode = 'BASE' | 'BONUS' | 'BONUS_MAX';
 
 type Rng = () => number;
+type NewEvent = BookEvent extends infer E ? (E extends BookEvent ? Omit<E, 'index'> : never) : never;
 
 const mulberry32 = (seed: number): Rng => {
 	let a = seed >>> 0;
@@ -165,7 +166,7 @@ const applySplits = (board: PopSymbol[][], marquee: MarqueeReward[]) => {
 	return splits;
 };
 
-type SpinResult = { events: Omit<BookEvent, 'index'>[]; win: number; heights: number[] };
+type SpinResult = { events: NewEvent[]; win: number; heights: number[] };
 
 /** One reveal and its whole chain of pops. */
 const playSpin = (
@@ -176,7 +177,7 @@ const playSpin = (
 	winSoFar: number,
 ): SpinResult => {
 	const { max } = HEIGHTS[gameType];
-	const events: Omit<BookEvent, 'index'>[] = [];
+	const events: NewEvent[] = [];
 	let board = startHeights.map((h) => randomReel(rng, h));
 	const marquee = rollMarquee(rng, gameType, mode);
 	events.push({ type: 'reveal', board: clone(board), marquee, gameType });
@@ -244,7 +245,7 @@ const playSpin = (
 /** A full round (one bet), as the RGS would send it. */
 export const simulateBook = (seed: number, mode: MockMode = 'BASE') => {
 	const rng = mulberry32(seed);
-	const events: Omit<BookEvent, 'index'>[] = [];
+	const events: NewEvent[] = [];
 	let total = 0;
 	let triggered = mode !== 'BASE';
 

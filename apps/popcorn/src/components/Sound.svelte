@@ -6,9 +6,7 @@
 		| { type: 'soundOnce'; name: SoundEffectName; forcePlay?: boolean }
 		| { type: 'soundLoop'; name: SoundEffectName }
 		| { type: 'soundStop'; name: SoundName }
-		| { type: 'soundFade'; name: SoundName; from: number; to: number; duration: number }
-		| { type: 'soundScatterCounterIncrease' }
-		| { type: 'soundScatterCounterClear' };
+		| { type: 'soundFade'; name: SoundName; from: number; to: number; duration: number };
 </script>
 
 <script lang="ts">
@@ -36,9 +34,6 @@
 		},
 		soundPressGeneral: () => sound.players.once.play({ name: 'sfx_btn_general' }),
 		soundPressBet: () => sound.players.once.play({ name: 'sfx_btn_spin' }),
-		// scatterCounter
-		soundScatterCounterIncrease: () => (context.stateGame.scatterCounter = context.stateGame.scatterCounter + 1), // prettier-ignore
-		soundScatterCounterClear: () => (context.stateGame.scatterCounter = 0),
 		// game
 		soundMusic: ({ name }) => sound.players.music.play({ name }),
 		soundLoop: ({ name }) => sound.players.loop.play({ name }),

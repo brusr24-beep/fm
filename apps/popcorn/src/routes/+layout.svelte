@@ -6,6 +6,7 @@
 	import { setContext } from '../game/context';
 
 	import messagesMap from '../i18n/messagesMap';
+	import { installMockRgs } from '../game/mock/mockRgs';
 
 	type Props = { children: Snippet };
 
@@ -17,6 +18,10 @@
 	const loaderUrl = new URL('../../loader.gif', import.meta.url).href;
 
 	setContext();
+
+	// Demo build: the browser plays the mock books instead of calling a Stake RGS.
+	const DEMO = import.meta.env.VITE_DEMO === '1';
+	if (DEMO && typeof window !== 'undefined') installMockRgs();
 </script>
 
 <GlobalStyle>
@@ -27,7 +32,11 @@
 	</Authenticate>
 </GlobalStyle>
 
-<LoaderStakeEngine src={loaderUrlStakeEngine} oncomplete={() => (showYourLoader = true)} />
+{#if DEMO}
+	<LoaderExample src={loaderUrl} />
+{:else}
+	<LoaderStakeEngine src={loaderUrlStakeEngine} oncomplete={() => (showYourLoader = true)} />
+{/if}
 
 {#if showYourLoader}
 	<LoaderExample src={loaderUrl} />
