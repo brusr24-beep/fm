@@ -35,7 +35,7 @@ type MarqueeReward =
 | Evento | Dados | O que o jogo mostra |
 |---|---|---|
 | `reveal` | `board`, `marquee: MarqueeReward[3]`, `gameType: 'basegame'\|'freegame'` | Rolos a girar e parar; o letreiro acende as recompensas |
-| `marqueeApply` | `splits: Position[]`, `syncedReels: number[]` | Os rolos sincronizados mostram-se iguais e os símbolos divididos ganham o contador (×5) |
+| `marqueeApply` | `board` (já com os rolos sincronizados), `syncedReels: number[]`, `splits: (Position & { value })[]` | Os rolos sincronizados mostram-se iguais e os símbolos divididos ganham o contador (×5) |
 | `winInfo` | `wins: { symbol, direction: 'ltr'\|'rtl', length, ways, mult, win, positions }[]`, `totalWin` | Os símbolos vencedores destacam-se e aparece o valor do ganho |
 | `expand` | `reel`, `symbol` | O símbolo vencedor por baixo do "expand" ocupa o rolo inteiro |
 | `pop` | `positions: Position[]`, `newSymbols: Symbol[][]` (por rolo, os que entram em cima), `heights: number[]` | Cada grão vencedor estoura e vira pipocas; os rolos crescem; o contador de vias sobe |
@@ -44,11 +44,17 @@ type MarqueeReward =
 | `freeSpinTrigger` | `totalFs` | Os 5 rolos estão no máximo: entrada no bónus |
 | `freeSpinStart` | `heights: number[]` | Os rolos começam na altura indicada (6, ou a do rolo mais baixo da rodada anterior) |
 | `updateFreeSpin` | `amount`, `total` | Contador de rodadas |
-| `freeSpinRetrigger` | `extra` | +2 rodadas quando os 5 rolos chegam a 9 |
+| `freeSpinRetrigger` | `extra`, `totalFs` | +2 rodadas quando os 5 rolos chegam a 9 |
 | `freeSpinEnd` | `amount`, `winLevel` | Ecrã final do bónus |
 | `setWin` | `amount`, `winLevel` | Apresentação do ganho por escalões |
 | `setTotalWin` | `amount` | Total da ronda |
 | `finalWin` | `amount` | Fim da ronda |
+
+## Books de teste
+
+Até haver matemática, `apps/popcorn/src/game/mock/simulate.ts` gera books que
+seguem estas regras (com pesos inventados). As stories `BOOKS/mock` do Storybook
+usam-nos.
 
 ## Sequência típica (jogo base com ganho)
 

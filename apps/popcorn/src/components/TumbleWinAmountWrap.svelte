@@ -16,16 +16,15 @@
 	const props: Props = $props();
 	const context = getContext();
 
+	// right of the board, mirroring the ways counter; under the board in portrait
 	const desktopPosition = $derived({
-		x: context.stateGameDerived.boardLayout().width * 0.5,
-		y: -SYMBOL_SIZE * 0.8 * 0.58,
+		x: context.stateGameDerived.boardLayout().width + SYMBOL_SIZE * 1.95,
+		y: context.stateGameDerived.boardLayout().height * 0.5 - SYMBOL_SIZE * 0.5,
 	});
 
 	const portraitPosition = $derived({
-		x:
-			context.stateGameDerived.boardLayout().width *
-			(context.stateGame.gameType === 'basegame' ? 0.5 : 0.37),
-		y: -SYMBOL_SIZE * 0.8 * 0.68,
+		x: context.stateGameDerived.boardLayout().width * 0.5,
+		y: context.stateGameDerived.boardLayout().height + SYMBOL_SIZE * 0.8,
 	});
 
 	const position = $derived(

@@ -1,42 +1,58 @@
 import type { BetType } from 'rgs-requests';
 
-import type { SymbolName, RawSymbol, GameType, Position } from './types';
+import type { GameType, MarqueeReward, PopSymbol, Position, Win } from './pop';
+
+// Amounts follow the Stake convention: 100 = 1x the bet.
 
 type BookEventReveal = {
 	index: number;
 	type: 'reveal';
-	board: RawSymbol[][];
-	paddingPositions: number[];
-	anticipation: number[];
+	board: PopSymbol[][];
+	marquee: MarqueeReward[];
 	gameType: GameType;
+};
+
+type BookEventMarqueeApply = {
+	index: number;
+	type: 'marqueeApply';
+	/** Board after the synced reels were copied. */
+	board: PopSymbol[][];
+	syncedReels: number[];
+	splits: (Position & { value: number })[];
 };
 
 type BookEventWinInfo = {
 	index: number;
 	type: 'winInfo';
 	totalWin: number;
-	wins: {
-		symbol: SymbolName;
-		win: number;
-		positions: Position[];
-		meta: {
-			globalMult: number;
-			clusterMult: number;
-			winWithoutMult: number;
-			overlay: Position;
-		};
-	}[];
+	wins: Win[];
 };
 
-type BookEventSetTumbleWin = {
+type BookEventExpand = {
+	index: number;
+	type: 'expand';
+	reel: number;
+	symbol: PopSymbol;
+};
+
+type BookEventPop = {
+	index: number;
+	type: 'pop';
+	positions: Position[];
+	/** Per reel, the symbols that come in at the top, top first. */
+	newSymbols: PopSymbol[][];
+	heights: number[];
+};
+
+type BookEventReelMaxed = {
+	index: number;
+	type: 'reelMaxed';
+	reel: number;
+};
+
+type BookEventUpdateTumbleWin = {
 	index: number;
 	type: 'updateTumbleWin';
-	amount: number;
-};
-
-type BookEventSetTotalWin = {
-	index: number;
-	type: 'setTotalWin';
 	amount: number;
 };
 
@@ -44,7 +60,12 @@ type BookEventFreeSpinTrigger = {
 	index: number;
 	type: 'freeSpinTrigger';
 	totalFs: number;
-	positions: Position[];
+};
+
+type BookEventFreeSpinStart = {
+	index: number;
+	type: 'freeSpinStart';
+	heights: number[];
 };
 
 type BookEventUpdateFreeSpin = {
@@ -54,10 +75,11 @@ type BookEventUpdateFreeSpin = {
 	total: number;
 };
 
-type BookEventUpdateGlobalMult = {
+type BookEventFreeSpinRetrigger = {
 	index: number;
-	type: 'updateGlobalMult';
-	globalMult: number;
+	type: 'freeSpinRetrigger';
+	extra: number;
+	totalFs: number;
 };
 
 type BookEventFreeSpinEnd = {
@@ -67,11 +89,17 @@ type BookEventFreeSpinEnd = {
 	winLevel: number;
 };
 
-type BookEventTumbleBoard = {
+type BookEventSetWin = {
 	index: number;
-	type: 'tumbleBoard';
-	explodingSymbols: Position[];
-	newSymbols: RawSymbol[][];
+	type: 'setWin';
+	amount: number;
+	winLevel: number;
+};
+
+type BookEventSetTotalWin = {
+	index: number;
+	type: 'setTotalWin';
+	amount: number;
 };
 
 type BookEventFinalWin = {
@@ -80,28 +108,7 @@ type BookEventFinalWin = {
 	amount: number;
 };
 
-type BookEventSetWin = {
-	index: number;
-	type: 'setWin';
-	amount: number;
-	winLevel: number;
-};
-
-// new
-type BookEventUpdateGrid = {
-	index: number;
-	type: 'updateGrid';
-	gridMultipliers: number[][];
-};
-
-type BookEventFreeSpinRetrigger = {
-	index: number;
-	type: 'freeSpinRetrigger';
-	totalFs: number;
-	positions: Position[];
-};
-
-// customised
+// Used to resume an unfinished bonus.
 type BookEventCreateBonusSnapshot = {
 	index: number;
 	type: 'createBonusSnapshot';
@@ -110,21 +117,20 @@ type BookEventCreateBonusSnapshot = {
 
 export type BookEvent =
 	| BookEventReveal
+	| BookEventMarqueeApply
 	| BookEventWinInfo
-	| BookEventSetTumbleWin
-	| BookEventSetTotalWin
+	| BookEventExpand
+	| BookEventPop
+	| BookEventReelMaxed
+	| BookEventUpdateTumbleWin
 	| BookEventFreeSpinTrigger
+	| BookEventFreeSpinStart
 	| BookEventUpdateFreeSpin
-	| BookEventUpdateGlobalMult
-	| BookEventTumbleBoard
-	| BookEventCreateBonusSnapshot
-	| BookEventFinalWin
-	| BookEventSetWin
-	| BookEventFreeSpinEnd
-	// new
-	| BookEventUpdateGrid
 	| BookEventFreeSpinRetrigger
-	// customised
+	| BookEventFreeSpinEnd
+	| BookEventSetWin
+	| BookEventSetTotalWin
+	| BookEventFinalWin
 	| BookEventCreateBonusSnapshot;
 
 export type Bet = BetType<BookEvent>;

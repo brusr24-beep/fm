@@ -14,10 +14,8 @@
 		templateArgs,
 	} from 'components-storybook';
 
-	import { stateGameDerived } from '../game/stateGame.svelte';
 	import Game from '../components/Game.svelte';
 	import { setContext } from '../game/context';
-	import { eventEmitter } from '../game/eventEmitter';
 
 	setContext();
 </script>
@@ -40,27 +38,3 @@
 		<Game />
 	</StoryLocale>
 </Story>
-
-<Story
-	name="preSpin"
-	args={templateArgs({
-		skipLoadingScreen: true,
-		data: {},
-		action: async () => {
-			await stateGameDerived.enhancedBoard.preSpin({});
-		},
-	})}
-	{template}
-/>
-
-<Story
-	name="emitterEvent: boardHide"
-	args={templateArgs({
-		skipLoadingScreen: true,
-		data: {},
-		action: async () => {
-			eventEmitter.broadcast({ type: 'boardHide' });
-		},
-	})}
-	{template}
-/>

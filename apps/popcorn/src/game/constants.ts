@@ -1,281 +1,17 @@
-import _ from 'lodash';
+import { HEIGHTS, REELS, type SymbolName } from './pop';
 
-import type { RawSymbol, SymbolState } from './types';
-
+/** Size of one cell in board units. The board is scaled so the open area always fits. */
 export const SYMBOL_SIZE = 80;
 
-export const REEL_PADDING = 0.53;
+/** The board always takes the space of 6 rows on screen; 9-row free spins are drawn smaller. */
+export const VISIBLE_ROWS = HEIGHTS.basegame.max;
 
-// initial board (padded top and bottom)
-export const INITIAL_BOARD: RawSymbol[][] = [
-	[
-		{
-			name: 'L1',
-		},
-		{
-			name: 'H1',
-		},
-		{
-			name: 'L1',
-		},
-		{
-			name: 'L2',
-		},
-		{
-			name: 'L2',
-		},
-		{
-			name: 'L3',
-		},
-		{
-			name: 'L2',
-		},
-		{
-			name: 'L3',
-		},
-		{
-			name: 'H3',
-		},
-	],
-	[
-		{
-			name: 'L2',
-		},
-		{
-			name: 'L2',
-		},
-		{
-			name: 'L3',
-		},
-		{
-			name: 'L2',
-		},
-		{
-			name: 'L2',
-		},
-		{
-			name: 'L3',
-		},
-		{
-			name: 'L2',
-		},
-		{
-			name: 'L2',
-		},
-		{
-			name: 'H2',
-		},
-	],
-	[
-		{
-			name: 'L3',
-		},
-		{
-			name: 'H3',
-		},
-		{
-			name: 'L1',
-		},
-		{
-			name: 'L1',
-		},
-		{
-			name: 'H4',
-		},
-		{
-			name: 'L2',
-		},
-		{
-			name: 'H4',
-		},
-		{
-			name: 'H4',
-		},
-		{
-			name: 'H2',
-		},
-	],
-	[
-		{
-			name: 'H4',
-		},
-		{
-			name: 'L1',
-		},
-		{
-			name: 'H2',
-		},
-		{
-			name: 'H2',
-		},
-		{
-			name: 'H4',
-		},
-		{
-			name: 'H2',
-		},
-		{
-			name: 'H2',
-		},
-		{
-			name: 'L3',
-		},
-		{
-			name: 'L3',
-		},
-	],
-	[
-		{
-			name: 'L1',
-		},
-		{
-			name: 'L1',
-		},
-		{
-			name: 'H3',
-		},
-		{
-			name: 'H1',
-		},
-		{
-			name: 'H1',
-		},
-		{
-			name: 'L2',
-		},
-		{
-			name: 'L2',
-		},
-		{
-			name: 'L3',
-		},
-		{
-			name: 'L3',
-		},
-	],
-	[
-		{
-			name: 'L1',
-		},
-		{
-			name: 'L2',
-		},
-		{
-			name: 'L2',
-		},
-		{
-			name: 'H1',
-		},
-		{
-			name: 'H4',
-		},
-		{
-			name: 'H4',
-		},
-		{
-			name: 'H2',
-		},
-		{
-			name: 'H3',
-		},
-		{
-			name: 'H2',
-		},
-	],
-	[
-		{
-			name: 'L3',
-		},
-		{
-			name: 'L3',
-		},
-		{
-			name: 'L3',
-		},
-		{
-			name: 'H3',
-		},
-		{
-			name: 'H1',
-		},
-		{
-			name: 'L3',
-		},
-		{
-			name: 'H3',
-		},
-		{
-			name: 'H3',
-		},
-		{
-			name: 'H2',
-		},
-	],
-];
-
-export const BOARD_DIMENSIONS = { x: INITIAL_BOARD.length, y: INITIAL_BOARD[0].length - 2 };
+export const BOARD_DIMENSIONS = { x: REELS, y: VISIBLE_ROWS };
 
 export const BOARD_SIZES = {
 	width: SYMBOL_SIZE * BOARD_DIMENSIONS.x,
 	height: SYMBOL_SIZE * BOARD_DIMENSIONS.y,
 };
-
-export const BACKGROUND_RATIO = 2039 / 1000;
-export const PORTRAIT_BACKGROUND_RATIO = 1242 / 2208;
-const PORTRAIT_RATIO = 800 / 1422;
-const LANDSCAPE_RATIO = 1600 / 900;
-const DESKTOP_RATIO = 1422 / 800;
-
-const DESKTOP_HEIGHT = 800;
-const LANDSCAPE_HEIGHT = 900;
-const PORTRAIT_HEIGHT = 1422;
-export const DESKTOP_MAIN_SIZES = { width: DESKTOP_HEIGHT * DESKTOP_RATIO, height: DESKTOP_HEIGHT };
-export const LANDSCAPE_MAIN_SIZES = {
-	width: LANDSCAPE_HEIGHT * LANDSCAPE_RATIO,
-	height: LANDSCAPE_HEIGHT,
-};
-export const PORTRAIT_MAIN_SIZES = {
-	width: PORTRAIT_HEIGHT * PORTRAIT_RATIO,
-	height: PORTRAIT_HEIGHT,
-};
-
-export const HIGH_SYMBOLS = ['H1', 'H2', 'H3', 'H4', 'H5'];
-
-export const INITIAL_SYMBOL_STATE: SymbolState = 'static';
-
-const M_SIZE = 0.3;
-const HIGH_SYMBOL_SIZE = 0.9;
-const LOW_SYMBOL_SIZE = 0.9;
-const SPECIAL_SYMBOL_SIZE = 1;
-
-const SPIN_OPTIONS_SHARED = {
-	reelFallInDelay: 80,
-	reelPaddingMultiplierNormal: 1.25,
-	reelPaddingMultiplierAnticipated: 18,
-	reelFallOutDelay: 145,
-};
-
-export const SPIN_OPTIONS_DEFAULT = {
-	...SPIN_OPTIONS_SHARED,
-	symbolFallInSpeed: 3.5,
-	symbolFallInInterval: 30,
-	symbolFallInBounceSpeed: 0.15,
-	symbolFallInBounceSizeMulti: 0.5,
-	symbolFallOutSpeed: 3.5,
-	symbolFallOutInterval: 20,
-};
-
-export const SPIN_OPTIONS_FAST = {
-	...SPIN_OPTIONS_SHARED,
-	symbolFallInSpeed: 7,
-	symbolFallInInterval: 0,
-	symbolFallInBounceSpeed: 0.3,
-	symbolFallInBounceSizeMulti: 0.25,
-	symbolFallOutSpeed: 7,
-	symbolFallOutInterval: 0,
-};
-
-export const MOTION_BLUR_VELOCITY = 31;
 
 export const zIndexes = {
 	background: {
@@ -285,203 +21,44 @@ export const zIndexes = {
 	},
 };
 
-const explosion = {
-	type: 'spine',
-	assetKey: 'explosion',
-	animationName: 'explosion',
-	sizeRatios: { width: 1, height: 1 },
-};
-
-const h1Static = { type: 'sprite', assetKey: 'h1.webp', sizeRatios: { width: 1, height: 1 } };
-const h2Static = { type: 'sprite', assetKey: 'h2.webp', sizeRatios: { width: 1, height: 1 } };
-const h3Static = { type: 'sprite', assetKey: 'h3.webp', sizeRatios: { width: 1, height: 1 } };
-const h4Static = { type: 'sprite', assetKey: 'h4.webp', sizeRatios: { width: 1, height: 1 } };
-const h5Static = { type: 'sprite', assetKey: 'h5.webp', sizeRatios: { width: 1, height: 1 } };
-
-const l1Static = { type: 'sprite', assetKey: 'l1.webp', sizeRatios: { width: 1, height: 1 } };
-const l2Static = { type: 'sprite', assetKey: 'l2.webp', sizeRatios: { width: 1, height: 1 } };
-const l3Static = { type: 'sprite', assetKey: 'l3.webp', sizeRatios: { width: 1, height: 1 } };
-const l4Static = { type: 'sprite', assetKey: 'l4.webp', sizeRatios: { width: 1, height: 1 } };
-
-const sStatic = { type: 'sprite', assetKey: 's.png', sizeRatios: { width: 1.243, height: 1.243 } };
-const wStatic = { type: 'sprite', assetKey: 'w.png', sizeRatios: { width: 1.12, height: 1.12 } };
-
-const m2Static = {
-	type: 'sprite',
-	assetKey: 'm1_2x.png',
-	sizeRatios: { width: 0.88, height: 0.88 },
-};
-const m4Static = {
-	type: 'sprite',
-	assetKey: 'm1_4x.png',
-	sizeRatios: { width: 0.88, height: 0.88 },
-};
-const m5Static = { type: 'sprite', assetKey: 'm2_5x.png', sizeRatios: { width: 1, height: 1 } };
-const m7Static = { type: 'sprite', assetKey: 'm2_7x.png', sizeRatios: { width: 1, height: 1 } };
-const m10Static = { type: 'sprite', assetKey: 'm3_10x.png', sizeRatios: { width: 1, height: 1 } };
-
-const wSizeRatios = { width: 1.5 * 0.9, height: SPECIAL_SYMBOL_SIZE * 1.15 };
-const sSizeRatios = { width: 2.5, height: SPECIAL_SYMBOL_SIZE * 2.3 };
-
-export const SYMBOL_INFO_MAP = {
-	H1: {
-		explosion,
-		win: {
-			type: 'spine',
-			assetKey: 'H1',
-			animationName: 'h1',
-			sizeRatios: { width: 0.5 * 1.15, height: HIGH_SYMBOL_SIZE * 0.57 },
-		},
-		postWinStatic: h1Static,
-		static: h1Static,
-		spin: h1Static,
-		land: h1Static,
-	},
-	H2: {
-		explosion,
-		win: {
-			type: 'spine',
-			assetKey: 'H2',
-			animationName: 'h2',
-			sizeRatios: { width: 0.5, height: HIGH_SYMBOL_SIZE * 0.57 },
-		},
-		postWinStatic: h2Static,
-		static: h2Static,
-		spin: h2Static,
-		land: h2Static,
-	},
-	H3: {
-		explosion,
-		win: {
-			type: 'spine',
-			assetKey: 'H3',
-			animationName: 'h3',
-			sizeRatios: { width: 0.5 * 0.9, height: HIGH_SYMBOL_SIZE * 0.53 },
-		},
-		postWinStatic: h3Static,
-		static: h3Static,
-		spin: h3Static,
-		land: h3Static,
-	},
-	H4: {
-		explosion,
-		win: {
-			type: 'spine',
-			assetKey: 'H4',
-			animationName: 'h4',
-			sizeRatios: { width: 0.5 * 0.9, height: HIGH_SYMBOL_SIZE * 0.53 },
-		},
-		postWinStatic: h4Static,
-		static: h4Static,
-		spin: h4Static,
-		land: h4Static,
-	},
-	H5: {
-		explosion,
-		win: {
-			type: 'spine',
-			assetKey: 'H5',
-			animationName: 'h5',
-			sizeRatios: { width: 0.5 * 0.9, height: HIGH_SYMBOL_SIZE * 0.53 },
-		},
-		postWinStatic: h5Static,
-		static: h5Static,
-		spin: h5Static,
-		land: h5Static,
-	},
-	L1: {
-		explosion,
-		win: {
-			type: 'spine',
-			assetKey: 'L1',
-			animationName: 'l1',
-			sizeRatios: { width: 0.5 * 0.75, height: LOW_SYMBOL_SIZE * 0.65 },
-		},
-		postWinStatic: l1Static,
-		static: l1Static,
-		spin: l1Static,
-		land: l1Static,
-	},
-	L2: {
-		explosion,
-		win: {
-			type: 'spine',
-			assetKey: 'L2',
-			animationName: 'l2',
-			sizeRatios: { width: 0.5 * 0.75, height: LOW_SYMBOL_SIZE * 0.65 },
-		},
-		postWinStatic: l2Static,
-		static: l2Static,
-		spin: l2Static,
-		land: l2Static,
-	},
-	L3: {
-		explosion,
-		win: {
-			type: 'spine',
-			assetKey: 'L3',
-			animationName: 'l3',
-			sizeRatios: { width: 0.5 * 0.75, height: LOW_SYMBOL_SIZE * 0.63 },
-		},
-		postWinStatic: l3Static,
-		static: l3Static,
-		spin: l3Static,
-		land: l3Static,
-	},
-	L4: {
-		explosion,
-		win: {
-			type: 'spine',
-			assetKey: 'L4',
-			animationName: 'l4',
-			sizeRatios: { width: 0.5 * 0.75, height: LOW_SYMBOL_SIZE * 0.63 },
-		},
-		postWinStatic: l4Static,
-		static: l4Static,
-		spin: l4Static,
-		land: l4Static,
-	},
-	W: {
-		explosion,
-		postWinStatic: {
-			type: 'sprite',
-			assetKey: 'explodedW.png',
-			sizeRatios: { width: 0.85, height: 0.85 },
-		},
-		static: wStatic,
-		spin: wStatic,
-		win: { type: 'spine', assetKey: 'W', animationName: 'wild_dynamite', sizeRatios: wSizeRatios },
-		land: {
-			type: 'spine',
-			assetKey: 'W',
-			animationName: 'wild_dynamite_land',
-			sizeRatios: wSizeRatios,
-		},
-	},
-	S: {
-		explosion,
-		postWinStatic: sStatic,
-		static: sStatic,
-		spin: {
-			type: 'spine',
-			assetKey: 'S',
-			animationName: 'scatter_spin',
-			sizeRatios: sSizeRatios,
-		},
-		win: { type: 'spine', assetKey: 'S', animationName: 'scatter_win', sizeRatios: sSizeRatios },
-		land: {
-			type: 'spine',
-			assetKey: 'S',
-			animationName: 'scatter_land',
-			sizeRatios: sSizeRatios,
-		},
-	},
+/** Painted ink palette from docs/ESTILO-ARTE.md, for the few things the code draws. */
+export const INK = {
+	red: 0xc8322b,
+	yellow: 0xf2c14e,
+	cream: 0xefe3c8,
+	blue: 0x1f3a5f,
+	green: 0x7fb069,
+	black: 0x1c1714,
 } as const;
 
-export const SCATTER_LAND_SOUND_MAP = {
-	1: 'sfx_scatter_stop_1',
-	2: 'sfx_scatter_stop_2',
-	3: 'sfx_scatter_stop_3',
-	4: 'sfx_scatter_stop_4',
-	5: 'sfx_scatter_stop_5',
-} as const;
+/**
+ * Art of each symbol. These keys point at the Stake sample sprites until the painted
+ * symbols exist (tools/sample-assets.sh); then only this map changes.
+ */
+export const SYMBOL_ART: Record<SymbolName, { key: string; size: number }> = {
+	H1: { key: 'h1.webp', size: 1 },
+	H2: { key: 'h2.webp', size: 1 },
+	H3: { key: 'h3.webp', size: 1 },
+	H4: { key: 'h4.webp', size: 1 },
+	M1: { key: 'h5.webp', size: 1 },
+	M2: { key: 'w.png', size: 1.05 },
+	M3: { key: 's.png', size: 1.1 },
+	L1: { key: 'l1.webp', size: 1 },
+	L2: { key: 'l2.webp', size: 1 },
+	L3: { key: 'l3.webp', size: 1 },
+	L4: { key: 'l4.webp', size: 1 },
+	L5: { key: 'm2_5x.png', size: 0.95 },
+	L6: { key: 'm3_10x.png', size: 0.95 },
+};
+
+/** Timings in ms. Turbo divides them. */
+export const TIMING = {
+	reelDropOutStagger: 40,
+	reelDropInStagger: 90,
+	symbolDropIn: 260,
+	symbolDropOut: 180,
+	winHold: 650,
+	pop: 220,
+	slide: 240,
+	expand: 300,
+};
